@@ -1,0 +1,4 @@
+pygame>=2.6,<3
+gymnasium==1.4.0
+numpy==2.3.5
+pettingzoo==1.27.0

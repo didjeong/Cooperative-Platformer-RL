@@ -1,0 +1,102 @@
+{
+  "min_clear_rate": 0.0,
+  "replays": {
+    "train-layouts": "train-layouts.json",
+    "eval-layouts": "eval-layouts.json"
+  },
+  "stages": [
+    {
+      "name": "Lift dismount",
+      "goal": "team_dismounted",
+      "groups": [
+        {
+          "name": "Varied positions at the upper stop",
+          "train": [
+            [
+              "train-layouts",
+              1704
+            ],
+            [
+              "train-layouts",
+              1710
+            ],
+            [
+              "train-layouts",
+              1723
+            ],
+            [
+              "train-layouts",
+              1742
+            ],
+            [
+              "train-layouts",
+              1767
+            ],
+            [
+              "train-layouts",
+              1799
+            ],
+            [
+              "train-layouts",
+              1835
+            ],
+            [
+              "train-layouts",
+              1876
+            ],
+            [
+              "train-layouts",
+              1926
+            ],
+            [
+              "train-layouts",
+              1980
+            ],
+            [
+              "train-layouts",
+              2039
+            ],
+            [
+              "train-layouts",
+              2106
+            ]
+          ],
+          "eval": [
+            [
+              "eval-layouts",
+              1706
+            ],
+            [
+              "eval-layouts",
+              1717
+            ],
+            [
+              "eval-layouts",
+              1736
+            ],
+            [
+              "eval-layouts",
+              1762
+            ],
+            [
+              "eval-layouts",
+              1798
+            ],
+            [
+              "eval-layouts",
+              1842
+            ],
+            [
+              "eval-layouts",
+              1896
+            ],
+            [
+              "eval-layouts",
+              1960
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
