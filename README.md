@@ -51,7 +51,7 @@ Pygame 데스크톱 창에서 플레이하려면 위 브라우저 실행 명령�
   --evaluate-checkpoint models/d2-tower.pt
 ```
 
-행동 시드 10301로 원래 스폰에서 100판을 평가합니다. 판당 최대 6,000틱이며, 결과는 `runs/final-evaluation/spawn-evaluation.json`과 `runs/final-evaluation/replay.json`에 저장됩니다. 다시 평가할 때는 새 출력 디렉토리를 지정합니다.
+결과는 `runs/final-evaluation/spawn-evaluation.json`과 `runs/final-evaluation/replay.json`에 저장됩니다. 다시 평가할 때는 새 출력 디렉토리를 지정합니다.
 
 새 평가에서 생성한 대표 에피소드는 MP4로 변환할 수 있습니다. Pygame을 설치하고 `ffmpeg`를 PATH에 추가한 환경에서 실행합니다. [정책으로 행동을 생성하는 코드](rl_platformer/train_d2_sft.py) · [리플레이 렌더링 코드](rl_platformer/replay.py)
 
@@ -86,7 +86,7 @@ run_dir=runs/fit-final
   --episodes 1028248
 ```
 
-발표 실험은 4인 학습 도중 GPU를 옮겨 `--resume`으로 이어갔습니다. 위 예제는 같은 PPO 설정으로 기록된 최종 학습판 수를 목표로 한 번에 실행합니다. 두 명령은 각각 `latest.pt`와 `metrics.jsonl`을 저장합니다. [MAPPO 학습 코드](rl_platformer/train.py)
+두 명령은 각각 `latest.pt`와 `metrics.jsonl`을 저장합니다. [MAPPO 학습 코드](rl_platformer/train.py)
 
 ### 2. 리프트 접근과 하차 학습
 
@@ -103,7 +103,7 @@ run_dir=runs/fit-final
 
 ### 3. D2 탑 쌓기와 탈출 학습
 
-접근·하차 Actor로 D2 앞에 집결한 상태를 수집하고, 탑 쌓기부터 탈출까지 성공한 시연으로 D2 Actor를 학습합니다. 8,000회 비교 후 16,000회 체크포인트를 만들고, 그 상태에서 미니배치 시드 24로 최대 5,220초 동안 이어갑니다. 접근·하차를 이미 학습한 상태에서 시작할 경우 아래 변수에 `models/approach.pt`와 `models/dismount.pt`를 지정할 수 있습니다. [D2 시연 코드](rl_platformer/d2_demonstrations.py)
+접근·하차 Actor로 D2 앞에 집결한 상태를 수집하고, 탑 쌓기부터 탈출까지 성공한 시연으로 D2 Actor를 학습합니다. 접근·하차를 이미 학습한 상태에서 시작할 경우 아래 변수에 `models/approach.pt`와 `models/dismount.pt`를 지정할 수 있습니다. [D2 시연 코드](rl_platformer/d2_demonstrations.py)
 
 ```bash
 approach="$run_dir/approach/actor.pt"
